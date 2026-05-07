@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Objects & Arrays Project</title>
+
+    <style>
+
+        body{
+            margin:0;
+            padding:0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #141e30, #243b55);
+            color:white;
+        }
+
+        .container{
+            width:90%;
+            max-width:1000px;
+            margin:auto;
+            margin-top:40px;
+            background: rgba(255,255,255,0.08);
+            padding:30px;
+            border-radius:20px;
+            box-shadow:0px 0px 20px rgba(0,0,0,0.5);
+        }
+
+        h1{
+            text-align:center;
+            color:#00ffcc;
+            margin-bottom:30px;
+        }
+
+        .button-box{
+            display:flex;
+            justify-content:center;
+            flex-wrap:wrap;
+            gap:15px;
+            margin-bottom:30px;
+        }
+
+        button{
+            padding:14px 25px;
+            border:none;
+            border-radius:12px;
+            background:#00ffcc;
+            color:black;
+            font-size:16px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:#00cc99;
+            transform:scale(1.05);
+        }
+
+        #output{
+            background:black;
+            padding:20px;
+            border-radius:15px;
+            min-height:250px;
+            line-height:1.8;
+            font-size:18px;
+        }
+
+        .title{
+            color:#00ffcc;
+            font-size:24px;
+            margin-bottom:10px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Student Information System</h1>
+
+        <div class="button-box">
+
+            <button onclick="showStudent(0)">
+                Alex
+            </button>
+
+            <button onclick="showStudent(1)">
+                Jordan
+            </button>
+
+            <button onclick="showStudent(2)">
+                Taylor
+            </button>
+
+            <button onclick="showStudent(3)">
+                Chris
+            </button>
+
+        </div>
+
+        <div id="output">
+            Click a student button to display information.
+        </div>
+
+    </div>
+
+<script>
+
+    // OBJECTS INSIDE ARRAY
+
+    const students = [
+
+        {
+            name: "Alex",
+            age: 15,
+            grade: "10",
+            hobby: "Basketball",
+            favoriteColor: "Blue",
+            marks: [88, 91, 84, 95]
+        },
+
+        {
+            name: "Jordan",
+            age: 14,
+            grade: "9",
+            hobby: "Gaming",
+            favoriteColor: "Black",
+            marks: [90, 82, 93, 89]
+        },
+
+        {
+            name: "Taylor",
+            age: 16,
+            grade: "11",
+            hobby: "Drawing",
+            favoriteColor: "Purple",
+            marks: [78, 88, 92, 80]
+        },
+
+        {
+            name: "Chris",
+            age: 15,
+            grade: "10",
+            hobby: "Football",
+            favoriteColor: "Green",
+            marks: [95, 97, 90, 94]
+        }
+
+    ];
+
+
+
+    function showStudent(index){
+
+        let student = students[index];
+
+        let output = "";
+
+        output += "<div class='title'>" + student.name + "'s Profile</div>";
+
+        output += "<b>Name:</b> " + student.name + "<br>";
+
+        output += "<b>Age:</b> " + student.age + "<br>";
+
+        output += "<b>Grade:</b> " + student.grade + "<br>";
+
+        output += "<b>Hobby:</b> " + student.hobby + "<br>";
+
+        output += "<b>Favorite Color:</b> " + student.favoriteColor + "<br><br>";
+
+
+
+        // INDEX VALUES
+
+        output += "<span style='color:#00ffcc;'>Marks Using Index Values</span><br>";
+
+        output += "First Mark: " + student.marks[0] + "<br>";
+
+        output += "Second Mark: " + student.marks[1] + "<br>";
+
+        output += "Third Mark: " + student.marks[2] + "<br>";
+
+        output += "Fourth Mark: " + student.marks[3] + "<br><br>";
+
+
+
+        // JOIN FUNCTION
+
+        output += "<span style='color:#00ffcc;'>JOIN Function</span><br>";
+
+        output += "All Marks: " + student.marks.join(" - ") + "<br><br>";
+
+
+
+        // POP FUNCTION
+
+        let copiedMarks = [...student.marks];
+
+        let removedMark = copiedMarks.pop();
+
+        output += "<span style='color:#00ffcc;'>POP Function</span><br>";
+
+        output += "Removed Last Mark: " + removedMark + "<br>";
+
+        output += "Updated Marks Array: " + copiedMarks.join(", ") + "<br><br>";
+
+
+
+        // FULL ARRAY DISPLAY
+
+        output += "<span style='color:#00ffcc;'>Full Array</span><br>";
+
+        output += JSON.stringify(student.marks);
+
+        document.getElementById("output").innerHTML = output;
+
+    }
+
+</script>
+
+</body>
+</html>
